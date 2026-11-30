@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1F5C45">
+<title>DOBONG PASS · 도봉패스 (데모)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1F5C45;--g2:#2D7258;--gl:#E7EFEA;--ink:#14201B;--mute:#56635C;--bg:#F4F5F1;--line:#D5D9D0;--o:#E8762B;--od:#9A4614;--ol:#FFF3E8;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#E3E6DF}
+body{font:15px/1.5 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.en{font-family:"Space Grotesk","Noto Sans KR",sans-serif}
+.app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--bg);position:relative;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.demo{background:var(--ink);color:#F4F5F1;font-size:12px;text-align:center;padding:6px 12px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 20px 6px;position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;letter-spacing:.5px;white-space:nowrap;text-decoration:none}
+.pill{height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500}
+.icon-btn{width:44px;padding:0;justify-content:center}
+.scr{display:none;padding:6px 20px 20px;flex-direction:column;gap:14px}
+.scr.on{display:flex}
+h1{font-size:22px;font-weight:900;line-height:1.3;margin:0}
+h2{font-size:16px;font-weight:700;margin:0}
+.sub{font-size:13px;color:var(--mute)}
+.card{background:var(--card);border-radius:16px;padding:14px 16px}
+.hero{background:var(--g);color:#F4F5F1;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.badge{font-size:12px;font-weight:700;background:var(--o);color:#fff;padding:4px 10px;border-radius:12px}
+.row{display:flex;gap:8px;align-items:center}
+.between{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn{height:46px;border-radius:12px;border:none;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;text-decoration:none}
+.btn.light{background:#F4F5F1;color:var(--g)}
+.btn.g{background:var(--g);color:#fff}
+.btn.g2{background:var(--g2);color:#fff}
+.btn.o{background:var(--o);color:#fff}
+.btn.line{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.f1{flex:1}
+.alert{background:var(--ol);border:1px solid #F3D2B5;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:13px;line-height:1.45;color:#5A2E10}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.quick a{background:#fff;border-radius:14px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:500;text-decoration:none}
+.course{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.course .card{padding:0;overflow:hidden}
+.course .ph{height:72px}
+.course .t{padding:8px 10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.tag{font-size:11px;padding:2px 8px;border-radius:8px;background:var(--gl);color:var(--g);font-weight:500}
+.tag.o{background:var(--ol);color:var(--od)}
+.shop{display:flex;gap:12px;background:#fff;border-radius:16px;padding:12px;border:none;text-align:left;width:100%}
+.shop .ph{width:80px;height:80px;border-radius:12px;flex-shrink:0}
+.crowd{font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px;white-space:nowrap}
+.chat{display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:10px 14px;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.msg.me{align-self:flex-end;background:var(--g);color:#fff;border-radius:18px 18px 4px 18px}
+.msg.ai{align-self:flex-start;background:#fff;border-radius:18px 18px 18px 4px}
+.ask{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:26px;padding:4px 4px 4px 16px}
+.ask input{flex:1;border:none;outline:none;background:transparent;font-size:15px;height:44px}
+.round{width:44px;height:44px;border-radius:22px;border:none;display:flex;align-items:center;justify-content:center}
+.tl{display:flex;flex-direction:column}
+.tl div{display:flex;gap:10px;padding-bottom:10px;position:relative}
+.tl i{width:10px;height:10px;border-radius:5px;background:var(--g);margin-top:6px;flex-shrink:0;position:relative}
+.tl div:not(:last-child) i::after{content:"";position:absolute;left:4px;top:12px;width:2px;height:40px;background:var(--line)}
+.stamps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.stamps span{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;border:1.5px dashed #8FB5A3;color:#CFE0D4}
+.stamps span.on{background:#F4F5F1;color:var(--g);border:none}
+.place{display:flex;align-items:center;gap:12px}
+.no{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.coupon{display:flex;background:#fff;border-radius:14px;overflow:hidden}
+.coupon .l{width:86px;background:var(--o);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:700;text-align:center;padding:8px}
+.coupon .r{flex:1;padding:12px 14px;border-left:2px dashed #F3D2B5}
+.bars{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;align-items:end;height:64px}
+.bars i{display:block;border-radius:4px 4px 2px 2px;background:#8FB5A3}
+.bars i.hi{background:var(--o)}
+.blab{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;font-size:10px;color:var(--mute);text-align:center}
+.news{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px 14px;text-decoration:none}
+nav.tab{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid #E2E5DE;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 4px calc(10px + env(safe-area-inset-bottom));z-index:10}
+nav.tab a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--mute);text-decoration:none;min-height:56px;justify-content:center}
+nav.tab a[aria-current=page]{color:var(--g);font-weight:700}
+nav.tab a[aria-current=page] svg{stroke:var(--g)}
+.sheet{position:fixed;inset:0;background:rgba(20,32,27,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.on{display:flex}
+.sheet .in{background:var(--bg);width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.menu-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 12px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:36px;height:36px;border-radius:18px;border:1px solid var(--line);background:#fff;font-weight:700}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%}
+.toast.on{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.dots::after{content:"…";animation:d 1s infinite}
+@keyframes d{50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.dots::after{animation:none}.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="demo" data-i18n="demo">시범 버전 · 매장·공연 정보는 예시입니다</div>
+<div class="top">
+<a class="logo en" href="#home"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#1F5C45"/><path d="M5 20 L11 10 L15 16 L18 12 L23 20 Z" fill="none" stroke="#F4F5F1" stroke-width="2" stroke-linejoin="round"/></svg>DOBONG PASS</a>
+<div class="row">
+<label class="sr" for="lang">Language</label>
+<select id="lang" class="pill" style="appearance:none;padding:0 14px">
+<option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option>
+</select>
+</div>
+</div>
+
+<!-- HOME -->
+<section class="scr" id="s-home">
+<div><div class="sub" data-i18n="hello">안녕하세요, 방문객님</div><h1 data-i18n="headline">공연 보러 도봉에 오셨나요?</h1></div>
+<div class="hero">
+<div class="between"><span class="badge" data-i18n="today">오늘의 공연</span><span class="en" style="font-size:13px;opacity:.85">SEOUL ARENA</span></div>
+<div><div style="font-size:20px;font-weight:700" id="showName">[공연명]</div><div style="font-size:13px;opacity:.85;margin-top:4px"><span data-i18n="venue">서울아레나 · 도봉구 창동</span> · <span id="showTime">19:00</span></div></div>
+<div class="row">
+<a class="btn light f1" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%95%84%EB%A0%88%EB%82%98" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-i18n="route">공연장 가는 길</span></a>
+<a class="btn g2 f1" href="#ai"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg><span data-i18n="plan">AI 일정 짜기</span></a>
+</div>
+</div>
+<div class="alert"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B4541A" stroke-width="2" aria-hidden="true" style="flex-shrink:0"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18v.5"/></svg><div><b data-i18n="crowdT">공연 전후 혼잡 예상</b><br><span data-i18n="crowdD">지하철 이용과 창동역 인근 출구 분산 이용을 추천해요</span></div></div>
+<div class="quick">
+<a href="https://map.naver.com/p/directions/-/%EC%84%9C%EC%9A%B8%EC%95%84%EB%A0%88%EB%82%98/-/transit" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F5C45" stroke-width="1.8" aria-hidden="true"><path d="M2 16l20-6-3-3-6 2-5-4-2 1 3 4-5 2-2-1-1 1z"/><path d="M3 21h18"/></svg><span data-i18n="q1">공항·교통</span></a>
+<a href="#food"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F5C45" stroke-width="1.8" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2v8"/><path d="M5 3v6"/><path d="M9 3v6"/><path d="M17 21V3c-2 1-3 4-3 8h3"/></svg><span data-i18n="q2">맛집 예약</span></a>
+<a href="#ai" data-ask="stay"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F5C45" stroke-width="1.8" aria-hidden="true"><path d="M3 20V8l9-5 9 5v12"/><path d="M3 20h18"/><rect x="9" y="13" width="6" height="7"/></svg><span data-i18n="q3">숙박</span></a>
+<a href="#tour"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F5C45" stroke-width="1.8" aria-hidden="true"><path d="M3 8a2 2 0 0 0 0 4v6h18v-6a2 2 0 0 0 0-4V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg><span data-i18n="q4">쿠폰함</span></a>
+</div>
+<div class="between"><h2 data-i18n="courseT">공연 전후 도봉 코스</h2><a href="#tour" style="font-size:13px;color:var(--g);font-weight:500" data-i18n="all">전체보기</a></div>
+<div class="course" id="course"></div>
+</section>
+
+<!-- AI -->
+<section class="scr" id="s-ai">
+<div><h1 data-i18n="aiT">AI 여행 컨시어지</h1><div class="sub" data-i18n="aiD">공연 시간 · 예산 · 취향 · 언어에 맞춘 도봉 일정</div></div>
+<div class="card" style="display:flex;flex-direction:column;gap:10px">
+<div class="row" style="flex-wrap:wrap">
+<label class="sub" for="fTime" data-i18n="fTime">공연 시작</label><input id="fTime" type="time" value="19:00" class="pill" style="height:40px">
+<label class="sub" for="fBudget" data-i18n="fBudget">1인 예산</label>
+<select id="fBudget" class="pill" style="height:40px"><option value="low" data-i18n="b1">가볍게</option><option value="mid" selected data-i18n="b2">보통</option><option value="high" data-i18n="b3">넉넉하게</option></select>
+</div>
+<div class="chips" id="tastes"></div>
+<div class="row"><label class="row sub" style="gap:6px"><input type="checkbox" id="fStay" checked style="width:18px;height:18px"><span data-i18n="fStay">도봉에서 1박</span></label><label class="row sub" style="gap:6px"><input type="checkbox" id="fAir" style="width:18px;height:18px"><span data-i18n="fAir">공항에서 출발</span></label></div>
+<button class="btn g" id="makePlan"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg><span data-i18n="make">내 일정 만들기</span></button>
+</div>
+<div class="chat" id="chat" aria-live="polite"></div>
+<form class="ask" id="askForm">
+<label class="sr" for="askIn" data-i18n="askL">컨시어지에게 묻기</label>
+<input id="askIn" autocomplete="off" placeholder="무엇이든 물어보세요">
+<button class="round" style="background:var(--o)" aria-label="보내기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</form>
+</section>
+
+<!-- FOOD -->
+<section class="scr" id="s-food">
+<div class="between"><h1 data-i18n="foodT">도봉 맛집</h1><span class="pill" style="height:36px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F5C45" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-i18n="near">서울아레나 주변</span></span></div>
+<label class="ask" style="position:static;padding-left:14px"><span class="sr" data-i18n="search">매장 검색</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56635C" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="메뉴, 매장 이름 검색"></label>
+<div class="chips" id="filters"></div>
+<div id="shops" style="display:flex;flex-direction:column;gap:10px"></div>
+<div class="card" style="background:var(--ink);color:#F4F5F1;display:flex;align-items:center;gap:12px">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F4F5F1" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3M14 21h2"/></svg>
+<div class="f1"><b data-i18n="qrT">매장에서 QR로 바로 주문</b><div style="font-size:12px;opacity:.8" data-i18n="qrD">내 언어로 메뉴 보고 주문 · 결제</div></div>
+<button class="btn o" id="scanBtn" data-i18n="scan">스캔</button>
+</div>
+</section>
+
+<!-- TOUR -->
+<section class="scr" id="s-tour">
+<h1 data-i18n="tourT">도봉 스탬프 투어</h1>
+<div class="hero">
+<div class="between" style="align-items:flex-end"><div><div style="font-size:13px;opacity:.85" data-i18n="got">모은 스탬프</div><div class="en" style="font-size:36px;font-weight:700;line-height:1.1"><span id="stampN">0</span><span style="font-size:18px;opacity:.7"> / 6</span></div></div><div style="font-size:12px;text-align:right;opacity:.9" id="stampMsg"></div></div>
+<div class="stamps" id="stampDots"></div>
+</div>
+<h2 data-i18n="placesT">스탬프 장소</h2>
+<div id="places" style="display:flex;flex-direction:column;gap:8px"></div>
+<h2 data-i18n="couponT">내 쿠폰</h2>
+<div id="coupons" style="display:flex;flex-direction:column;gap:8px"></div>
+<button class="btn line" id="resetStamps" style="align-self:flex-start;height:36px;font-size:12px" data-i18n="reset">데모 초기화</button>
+</section>
+
+<!-- RESIDENT -->
+<section class="scr" id="s-resident">
+<h1 data-i18n="resT">도봉구민 패스</h1>
+<div class="hero" style="background:var(--ink)">
+<div class="between"><span class="en" style="font-weight:700;font-size:15px;letter-spacing:.5px">DOBONG RESIDENT</span><span style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;background:var(--g2)" data-i18n="verified">인증 전 (데모)</span></div>
+<div class="between" style="align-items:flex-end"><div><div style="font-size:18px;font-weight:700" data-i18n="resName">도봉구민 님</div><div style="font-size:12px;opacity:.75" data-i18n="resD">지역 상점 상시 할인 · 문화행사 혜택</div></div>
+<div style="width:64px;height:64px;background:#F4F5F1;border-radius:10px;display:flex;align-items:center;justify-content:center"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#14201B" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3M14 21h2"/></svg></div></div>
+</div>
+<div class="card" style="display:flex;flex-direction:column;gap:10px">
+<div class="between"><h2 data-i18n="cgT">공연일 혼잡 알림</h2><span class="sub" data-i18n="cgW">예상 · 창동 일대</span></div>
+<div class="bars" id="bars" role="img" aria-label="시간대별 혼잡 예상"></div>
+<div class="blab" id="blab"></div>
+<div class="alert" style="padding:8px 10px;font-size:12px" data-i18n="cgD">공연 시작 전 1~2시간과 끝난 직후가 가장 붐벼요. 그 시간대엔 우회 노선을 확인하세요.</div>
+</div>
+<h2 data-i18n="newsT">우리 동네 소식</h2>
+<a class="news" href="#resident"><span class="tag" data-i18n="n1t">일자리</span><span class="f1" data-i18n="n1">공연일 단기 인력 모집</span><span class="sub" data-i18n="soon">준비 중</span></a>
+<a class="news" href="#resident"><span class="tag" data-i18n="n2t">교육</span><span class="f1" data-i18n="n2">생활형 AI 디지털 교육</span><span class="sub" data-i18n="soon">준비 중</span></a>
+<a class="news" href="https://www.dobong.go.kr" target="_blank" rel="noopener"><span class="tag o" data-i18n="n3t">행사</span><span class="f1" data-i18n="n3">지역 행사 · 공공서비스 안내</span><span class="sub">↗</span></a>
+</section>
+
+<nav class="tab" aria-label="메뉴">
+<a href="#home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#56635C" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg><span data-i18n="t1">홈</span></a>
+<a href="#ai"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#56635C" stroke-width="1.8" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg><span data-i18n="t2">AI 컨시어지</span></a>
+<a href="#food"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#56635C" stroke-width="1.8" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2v8"/><path d="M5 3v6"/><path d="M9 3v6"/><path d="M17 21V3c-2 1-3 4-3 8h3"/></svg><span data-i18n="t3">맛집</span></a>
+<a href="#tour"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#56635C" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M9 15l-2 6 5-2 5 2-2-6"/></svg><span data-i18n="t4">스탬프</span></a>
+<a href="#resident"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#56635C" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c1-2 5-2 6 0"/><path d="M14 10h4M14 13h3"/></svg><span data-i18n="t5">구민패스</span></a>
+</nav>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"><div class="in" id="sheetIn"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+/* ---------- 데이터 (예시) ---------- */
+var SHOPS=[
+ {id:'a',cat:'korean',tone:'#E6DCCB',crowd:1,after:true,lang:true,deal:true,
+  name:{ko:'예시 한식당',en:'Sample Korean Kitchen',ja:'サンプル韓国料理',zh:'示例韩餐'},
+  menu:[{ko:'된장찌개',en:'Soybean paste stew',ja:'テンジャンチゲ',zh:'大酱汤',p:9000},{ko:'제육볶음',en:'Spicy stir-fried pork',ja:'豚肉炒め',zh:'辣炒猪肉',p:11000},{ko:'파전',en:'Green onion pancake',ja:'チヂミ',zh:'葱饼',p:13000}]},
+ {id:'b',cat:'snack',tone:'#D7E3EE',crowd:2,after:true,lang:true,deal:false,
+  name:{ko:'예시 분식집',en:'Sample Snack Bar',ja:'サンプル軽食店',zh:'示例小吃店'},
+  menu:[{ko:'떡볶이',en:'Tteokbokki',ja:'トッポッキ',zh:'炒年糕',p:5000},{ko:'김밥',en:'Gimbap',ja:'キンパ',zh:'紫菜包饭',p:4000},{ko:'튀김 모둠',en:'Assorted fritters',ja:'天ぷら盛り合わせ',zh:'炸物拼盘',p:6000}]},
+ {id:'c',cat:'cafe',tone:'#CFE0D4',crowd:1,after:false,lang:true,deal:true,
+  name:{ko:'예시 카페',en:'Sample Cafe',ja:'サンプルカフェ',zh:'示例咖啡馆'},
+  menu:[{ko:'아메리카노',en:'Americano',ja:'アメリカーノ',zh:'美式咖啡',p:4000},{ko:'유자차',en:'Citron tea',ja:'ゆず茶',zh:'柚子茶',p:5000},{ko:'케이크',en:'Cake',ja:'ケーキ',zh:'蛋糕',p:6500}]},
+ {id:'d',cat:'pub',tone:'#EADBD3',crowd:3,after:true,lang:false,deal:true,
+  name:{ko:'예시 치킨호프',en:'Sample Chicken Pub',ja:'サンプルチキン',zh:'示例炸鸡店'},
+  menu:[{ko:'후라이드 치킨',en:'Fried chicken',ja:'フライドチキン',zh:'炸鸡',p:20000},{ko:'양념 치킨',en:'Sweet & spicy chicken',ja:'ヤンニョムチキン',zh:'调味炸鸡',p:21000}]}
+];
+var PLACES=[
+ {id:'arena',ko:'서울아레나',en:'Seoul Arena',ja:'ソウルアリーナ',zh:'首尔竞技场',d:{ko:'공연 관람 인증',en:'Show check-in',ja:'公演チェックイン',zh:'演出打卡'},tone:'#D9E2DC',q:'서울아레나'},
+ {id:'peace',ko:'평화문화진지',en:'Peace Culture Base',ja:'平和文化陣地',zh:'和平文化阵地',d:{ko:'문화공간',en:'Culture space',ja:'文化空間',zh:'文化空间'},tone:'#E6DCCB',q:'평화문화진지'},
+ {id:'dooly',ko:'둘리뮤지엄',en:'Dooly Museum',ja:'ドゥリーミュージアム',zh:'多利博物馆',d:{ko:'가족 관람',en:'Family museum',ja:'家族向け',zh:'亲子博物馆'},tone:'#D7E3EE',q:'둘리뮤지엄'},
+ {id:'mt',ko:'도봉산',en:'Dobongsan',ja:'道峰山',zh:'道峰山',d:{ko:'탐방로 입구',en:'Trail entrance',ja:'登山口',zh:'登山口'},tone:'#CFE0D4',q:'도봉산'},
+ {id:'shop1',ko:'제휴 매장 방문',en:'Partner shop visit',ja:'提携店訪問',zh:'合作店铺'},
+ {id:'shop2',ko:'제휴 매장 주문',en:'Partner shop order',ja:'提携店注文',zh:'合作店下单'}
+];
+var CROWD=[['15',25],['16',40],['17',75],['18',100],['19',50],['20',20],['21',35],['22',95],['23',60]];
+
+/* ---------- 문구 ---------- */
+var T={
+ko:{demo:'시범 버전 · 매장·공연 정보는 예시입니다',hello:'안녕하세요, 방문객님',headline:'공연 보러 도봉에 오셨나요?',today:'오늘의 공연',venue:'서울아레나 · 도봉구 창동',route:'공연장 가는 길',plan:'AI 일정 짜기',crowdT:'공연 전후 혼잡 예상',crowdD:'지하철 이용과 창동역 인근 출구 분산 이용을 추천해요',q1:'공항·교통',q2:'맛집 예약',q3:'숙박',q4:'쿠폰함',courseT:'공연 전후 도봉 코스',all:'전체보기',
+aiT:'AI 여행 컨시어지',aiD:'공연 시간 · 예산 · 취향 · 언어에 맞춘 도봉 일정',fTime:'공연 시작',fBudget:'1인 예산',b1:'가볍게',b2:'보통',b3:'넉넉하게',fStay:'도봉에서 1박',fAir:'공항에서 출발',make:'내 일정 만들기',askL:'컨시어지에게 묻기',askP:'무엇이든 물어보세요',
+tastes:['한식','분식','카페','자연·산책','전시·문화','야식'],
+foodT:'도봉 맛집',near:'서울아레나 주변',search:'매장 검색',qP:'메뉴, 매장 이름 검색',filters:['전체','공연 후 영업','다국어 메뉴','제휴 할인','혼잡 낮음'],crowd:['','여유','보통','혼잡'],tagLang:'다국어 메뉴',tagDeal:'제휴 할인',tagAfter:'공연 후 영업',walk:'도보 거리 확인 필요',
+qrT:'매장에서 QR로 바로 주문',qrD:'내 언어로 메뉴 보고 주문 · 결제',scan:'스캔',order:'주문하기',total:'합계',close:'닫기',ordered:'데모 주문이 접수됐어요. 실제 결제는 되지 않아요.',reserve:'예약 요청',reserved:'데모 예약 요청을 보냈어요.',menuT:'메뉴',none:'조건에 맞는 매장이 없어요',
+tourT:'도봉 스탬프 투어',got:'모은 스탬프',placesT:'스탬프 장소',couponT:'내 쿠폰',done:'적립 완료',visit:'QR 찍기',reset:'데모 초기화',more:'개 더 모으면\n제휴 할인 쿠폰',full:'쿠폰이 열렸어요!',stamped:'스탬프를 적립했어요',cpT:'공연 당일 제휴 매장 할인',cpD:'스탬프 3개 달성 쿠폰 · 혜택 내용 협의 중',cpL:'제휴 할인',cpEmpty:'스탬프 3개를 모으면 쿠폰이 생겨요',
+resT:'도봉구민 패스',verified:'인증 전 (데모)',resName:'도봉구민 님',resD:'지역 상점 상시 할인 · 문화행사 혜택',cgT:'공연일 혼잡 알림',cgW:'예상 · 창동 일대',cgD:'공연 시작 전 1~2시간과 끝난 직후가 가장 붐벼요. 그 시간대엔 우회 노선을 확인하세요.',newsT:'우리 동네 소식',n1t:'일자리',n1:'공연일 단기 인력 모집',n2t:'교육',n2:'생활형 AI 디지털 교육',n3t:'행사',n3:'지역 행사 · 공공서비스 안내',soon:'준비 중',
+t1:'홈',t2:'AI 컨시어지',t3:'맛집',t4:'스탬프',t5:'구민패스',
+aiHello:'안녕하세요! 도봉 AI 컨시어지예요. 위에서 조건을 고르고 "내 일정 만들기"를 누르거나, 궁금한 걸 바로 물어보세요.',thinking:'일정을 짜는 중',aiOff:'(AI 연결이 안 되어 기본 추천 코스를 보여드려요)',aiErr:'AI 답변을 받지 못했어요. 잠시 후 다시 시도해 주세요.',
+plan0:'공항 → 도봉 (공항버스·지하철)',plan1:'점심: 지역 맛집',plan2:'오후: 평화문화진지 · 카페',plan3:'서울아레나 공연',plan4:'공연 후 저녁: 덜 붐비는 식당',plan5:'도봉구 숙박',plan2b:'오후: 도봉산 가벼운 산책',plan2c:'오후: 둘리뮤지엄',enter:'입장 전 분산 출구 이용',stayAsk:'도봉에서 1박하려는데 숙소 고를 때 팁 알려줘'},
+en:{demo:'Pilot version · shops and shows are samples',hello:'Welcome, visitor',headline:'Here for a show in Dobong?',today:"Tonight's show",venue:'Seoul Arena · Chang-dong, Dobong',route:'Directions',plan:'AI trip plan',crowdT:'Crowds expected around showtime',crowdD:'Take the subway and use different exits near Chang-dong Station',q1:'Transport',q2:'Food',q3:'Stay',q4:'Coupons',courseT:'Before & after the show',all:'See all',
+aiT:'AI Travel Concierge',aiD:'A Dobong plan fitted to showtime, budget, taste and language',fTime:'Show starts',fBudget:'Budget',b1:'Light',b2:'Moderate',b3:'Generous',fStay:'Stay overnight',fAir:'From the airport',make:'Make my plan',askL:'Ask the concierge',askP:'Ask me anything',
+tastes:['Korean food','Street food','Cafes','Nature walk','Museums','Late-night eats'],
+foodT:'Eat in Dobong',near:'Near Seoul Arena',search:'Search shops',qP:'Search menu or shop',filters:['All','Open after show','Multilingual menu','Partner deal','Less crowded'],crowd:['','Quiet','Moderate','Busy'],tagLang:'Multilingual',tagDeal:'Partner deal',tagAfter:'Open late',walk:'Walking distance TBC',
+qrT:'Order by QR at the table',qrD:'Read the menu and pay in your language',scan:'Scan',order:'Order',total:'Total',close:'Close',ordered:'Demo order placed. No real payment was made.',reserve:'Request booking',reserved:'Demo booking request sent.',menuT:'Menu',none:'No shops match',
+tourT:'Dobong Stamp Tour',got:'Stamps collected',placesT:'Stamp spots',couponT:'My coupons',done:'Collected',visit:'Scan QR',reset:'Reset demo',more:' more to unlock\na partner coupon',full:'Coupon unlocked!',stamped:'Stamp collected',cpT:'Show-day partner discount',cpD:'Unlocked at 3 stamps · benefit under discussion',cpL:'Partner deal',cpEmpty:'Collect 3 stamps to unlock a coupon',
+resT:'Dobong Resident Pass',verified:'Not verified (demo)',resName:'Dobong resident',resD:'Local shop discounts · culture event perks',cgT:'Show-day crowd alert',cgW:'Forecast · Chang-dong',cgD:'Busiest 1–2 hours before the show and right after it. Check detour routes then.',newsT:'Neighborhood news',n1t:'Jobs',n1:'Short-term show-day jobs',n2t:'Classes',n2:'Everyday AI classes',n3t:'Events',n3:'Local events & public services',soon:'Coming soon',
+t1:'Home',t2:'Concierge',t3:'Food',t4:'Stamps',t5:'Resident',
+aiHello:'Hi! I am the Dobong AI concierge. Pick your options above and tap "Make my plan", or just ask me anything.',thinking:'Planning your day',aiOff:'(AI is unavailable, so here is a default course)',aiErr:'Could not get an AI answer. Please try again shortly.',
+plan0:'Airport → Dobong (airport bus / subway)',plan1:'Lunch: a local restaurant',plan2:'Afternoon: Peace Culture Base · cafe',plan3:'Show at Seoul Arena',plan4:'After the show: a less crowded dinner spot',plan5:'Stay in Dobong',plan2b:'Afternoon: easy walk at Dobongsan',plan2c:'Afternoon: Dooly Museum',enter:'Use a quieter exit before entry',stayAsk:'Tips for choosing where to stay overnight in Dobong?'},
+ja:{demo:'試験版 · 店舗・公演情報はサンプルです',hello:'ようこそ',headline:'道峰へ公演を見に来ましたか？',today:'本日の公演',venue:'ソウルアリーナ · 道峰区倉洞',route:'会場への行き方',plan:'AIで日程作成',crowdT:'公演前後は混雑予想',crowdD:'地下鉄利用と倉洞駅の出口分散がおすすめです',q1:'交通',q2:'グルメ',q3:'宿泊',q4:'クーポン',courseT:'公演前後の道峰コース',all:'すべて',t1:'ホーム',t2:'AIコンシェルジュ',t3:'グルメ',t4:'スタンプ',t5:'区民パス',aiT:'AI旅行コンシェルジュ',make:'日程を作る',askP:'何でも聞いてください',foodT:'道峰グルメ',tourT:'道峰スタンプツアー',resT:'道峰区民パス',aiHello:'こんにちは！道峰AIコンシェルジュです。条件を選んで「日程を作る」を押すか、自由に質問してください。'},
+zh:{demo:'试运行版 · 店铺与演出信息为示例',hello:'欢迎光临',headline:'来道峰看演出吗？',today:'今日演出',venue:'首尔竞技场 · 道峰区仓洞',route:'前往场馆',plan:'AI行程规划',crowdT:'演出前后预计拥挤',crowdD:'建议乘坐地铁并分散使用仓洞站出口',q1:'交通',q2:'美食',q3:'住宿',q4:'优惠券',courseT:'演出前后的道峰路线',all:'全部',t1:'首页',t2:'AI礼宾',t3:'美食',t4:'集章',t5:'居民通',aiT:'AI旅行礼宾',make:'生成行程',askP:'有问题尽管问',foodT:'道峰美食',tourT:'道峰集章之旅',resT:'道峰居民通',aiHello:'您好！我是道峰AI礼宾。请在上方选择条件后点击“生成行程”，或直接提问。'}
+};
+var LANG_NAME={ko:'Korean',en:'English',ja:'Japanese',zh:'Simplified Chinese'};
+var lang='ko';
+try{lang=localStorage.getItem('dp_lang')||(navigator.language||'ko').slice(0,2)}catch(e){}
+if(!T[lang])lang='ko';
+function t(k){var v=T[lang][k];return v===undefined?T.ko[k]:v}
+function nm(o){return o[lang]||o.en||o.ko}
+var $=function(s){return document.querySelector(s)};
+function el(tag,attrs,kids){var n=document.createElement(tag);if(attrs)for(var k in attrs){if(k==='text')n.textContent=attrs[k];else if(k==='style')n.style.cssText=attrs[k];else if(k.slice(0,2)==='on')n.addEventListener(k.slice(2),attrs[k]);else n.setAttribute(k,attrs[k]);}(kids||[]).forEach(function(c){if(c)n.appendChild(typeof c==='string'?document.createTextNode(c):c)});return n}
+function toast(m){var x=$('#toast');x.textContent=m;x.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){x.classList.remove('on')},2400)}
+function won(n){return lang==='ko'?n.toLocaleString('ko-KR')+'원':'₩'+n.toLocaleString('en-US')}
+
+/* ---------- 상태 ---------- */
+var stamps={};try{stamps=JSON.parse(localStorage.getItem('dp_stamps')||'{}')}catch(e){}
+function saveStamps(){try{localStorage.setItem('dp_stamps',JSON.stringify(stamps))}catch(e){}}
+var filter=0,tastes={0:true};
+
+/* ---------- 그리기 ---------- */
+function applyText(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i18n]').forEach(function(n){n.textContent=t(n.dataset.i18n)});
+  $('#askIn').placeholder=t('askP');$('#q').placeholder=t('qP');
+  $('#lang').value=lang;
+}
+function drawCourse(){
+  var c=$('#course');c.textContent='';
+  PLACES.slice(1,4).forEach(function(p){
+    c.appendChild(el('a',{class:'card',href:'https://map.naver.com/p/search/'+encodeURIComponent(p.q),target:'_blank',rel:'noopener',style:'text-decoration:none'},[
+      el('div',{class:'ph',style:'background:'+p.tone}),
+      el('div',{class:'t'},[el('div',{style:'font-size:13px;font-weight:700',text:nm(p)}),el('div',{style:'font-size:11px;color:#56635C',text:nm(p.d)})])]));
+  });
+}
+function drawTastes(){
+  var c=$('#tastes');c.textContent='';
+  t('tastes').forEach(function(s,i){c.appendChild(el('button',{type:'button',class:'chip','aria-pressed':String(!!tastes[i]),text:s,onclick:function(){tastes[i]=!tastes[i];drawTastes()}}))});
+}
+function drawFood(){
+  var f=$('#filters');f.textContent='';
+  t('filters').forEach(function(s,i){f.appendChild(el('button',{type:'button',class:'chip','aria-pressed':String(filter===i),text:s,onclick:function(){filter=i;drawFood()}}))});
+  var q=$('#q').value.trim().toLowerCase(),box=$('#shops');box.textContent='';
+  var list=SHOPS.filter(function(s){
+    if(filter===1&&!s.after)return false;if(filter===2&&!s.lang)return false;if(filter===3&&!s.deal)return false;if(filter===4&&s.crowd>1)return false;
+    if(!q)return true;
+    return [s.name.ko,s.name.en,nm(s.name)].concat(s.menu.map(function(m){return m.ko+' '+(m[lang]||'')})).join(' ').toLowerCase().indexOf(q)>=0;
+  });
+  if(!list.length)box.appendChild(el('div',{class:'card sub',text:t('none')}));
+  list.forEach(function(s){
+    var cc=[null,['#E7EFEA','#1F5C45'],['#FFF3E8','#9A4614'],['#FBE3DE','#9B2C1A']][s.crowd];
+    var tags=el('div',{class:'row',style:'flex-wrap:wrap;gap:4px'});
+    if(s.lang)tags.appendChild(el('span',{class:'tag',text:t('tagLang')}));
+    if(s.deal)tags.appendChild(el('span',{class:'tag o',text:t('tagDeal')}));
+    if(s.after)tags.appendChild(el('span',{class:'tag',text:t('tagAfter')}));
+    box.appendChild(el('button',{type:'button',class:'shop',onclick:function(){openShop(s)}},[
+      el('div',{class:'ph',style:'background:'+s.tone}),
+      el('div',{class:'f1',style:'display:flex;flex-direction:column;gap:4px'},[
+        el('div',{class:'between'},[el('b',{style:'font-size:15px',text:nm(s.name)}),el('span',{class:'crowd',style:'background:'+cc[0]+';color:'+cc[1],text:t('crowd')[s.crowd]})]),
+        el('div',{class:'sub',style:'font-size:12px',text:s.menu.slice(0,2).map(function(m){return nm(m)}).join(' · ')+' · '+t('walk')}),tags])]));
+  });
+}
+var cart={};
+function openShop(s){
+  cart={};
+  function render(){
+    var box=$('#sheetIn');box.textContent='';
+    box.appendChild(el('div',{class:'between'},[el('h2',{id:'shTitle',text:nm(s.name)}),el('button',{type:'button',class:'btn line',style:'height:36px',text:t('close'),onclick:closeSheet})]));
+    box.appendChild(el('div',{class:'sub',text:t('menuT')}));
+    var total=0;
+    s.menu.forEach(function(m,i){
+      var n=cart[i]||0;total+=n*m.p;
+      box.appendChild(el('div',{class:'menu-row'},[
+        el('div',{},[el('div',{style:'font-weight:700',text:nm(m)}),lang!=='ko'?el('div',{class:'sub',style:'font-size:12px',text:m.ko}):null,el('div',{class:'sub',text:won(m.p)})]),
+        el('div',{class:'qty'},[el('button',{type:'button','aria-label':'−',text:'−',onclick:function(){cart[i]=Math.max(0,n-1);render()}}),el('b',{text:String(n)}),el('button',{type:'button','aria-label':'+',text:'+',onclick:function(){cart[i]=n+1;render()}})])]));
+    });
+    box.appendChild(el('div',{class:'between',style:'font-weight:700'},[el('span',{text:t('total')}),el('span',{text:won(total)})]));
+    var o=el('button',{type:'button',class:'btn o',text:t('order'),onclick:function(){closeSheet();toast(t('ordered'));stamps.shop2=1;saveStamps();drawTour()}});
+    if(!total)o.disabled=true;
+    box.appendChild(el('div',{class:'row'},[el('button',{type:'button',class:'btn line f1',text:t('reserve'),onclick:function(){closeSheet();toast(t('reserved'));stamps.shop1=1;saveStamps();drawTour()}}),o]));
+    o.classList.add('f1');
+  }
+  render();$('#sheet').classList.add('on');
+}
+function closeSheet(){$('#sheet').classList.remove('on')}
+$('#sheet').addEventListener('click',function(e){if(e.target.id==='sheet')closeSheet()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
+function drawTour(){
+  var n=PLACES.filter(function(p){return stamps[p.id]}).length;
+  $('#stampN').textContent=n;
+  $('#stampMsg').textContent=n>=3?t('full'):(3-n)+t('more');
+  $('#stampMsg').style.whiteSpace='pre-line';
+  var d=$('#stampDots');d.textContent='';
+  PLACES.forEach(function(p,i){d.appendChild(el('span',{class:stamps[p.id]?'on':'',text:stamps[p.id]?'✓':String(i+1)}))});
+  var box=$('#places');box.textContent='';
+  PLACES.slice(0,4).forEach(function(p,i){
+    var on=!!stamps[p.id];
+    box.appendChild(el('div',{class:'card place'},[
+      el('div',{class:'no',style:'background:'+(on?'#E7EFEA':'#FFF3E8')+';color:'+(on?'#1F5C45':'#B4541A'),text:'0'+(i+1)}),
+      el('div',{class:'f1'},[el('b',{text:nm(p),style:'font-size:14px'}),el('div',{class:'sub',style:'font-size:12px',text:nm(p.d)})]),
+      on?el('span',{style:'font-size:12px;font-weight:700;color:#1F5C45',text:t('done')}):el('button',{type:'button',class:'btn o',style:'height:40px;font-size:13px',text:t('visit'),onclick:function(){stamps[p.id]=1;saveStamps();toast(t('stamped'));drawTour()}})]));
+  });
+  var cp=$('#coupons');cp.textContent='';
+  if(n>=3)cp.appendChild(el('div',{class:'coupon'},[el('div',{class:'l'},[el('span',{class:'en',style:'font-size:18px',text:'%'}),el('span',{text:t('cpL')})]),el('div',{class:'r'},[el('b',{text:t('cpT'),style:'font-size:14px'}),el('div',{class:'sub',style:'font-size:12px',text:t('cpD')})])]));
+  else cp.appendChild(el('div',{class:'card sub',text:t('cpEmpty')}));
+}
+function drawBars(){
+  var b=$('#bars'),l=$('#blab');b.textContent='';l.textContent='';
+  CROWD.forEach(function(c){b.appendChild(el('i',{class:c[1]>=70?'hi':'',style:'height:'+c[1]+'%'}));l.appendChild(el('span',{text:c[0]+(lang==='ko'?'시':'h')}))});
+}
+
+/* ---------- AI 컨시어지 ---------- */
+var history=[],busy=false,samplePromise=null;
+function getSample(){
+  if(!samplePromise){samplePromise=(window.claude&&window.claude.use)?window.claude.use('sample').catch(function(){return null}):Promise.resolve(null)}
+  return samplePromise;
+}
+function addMsg(who,text){var m=el('div',{class:'msg '+who,text:text});$('#chat').appendChild(m);m.scrollIntoView({block:'nearest'});return m}
+function prefs(){
+  var tl=t('tastes').filter(function(_,i){return tastes[i]});
+  var b={low:t('b1'),mid:t('b2'),high:t('b3')}[$('#fBudget').value];
+  return {time:$('#fTime').value||'19:00',budget:b,tastes:tl,stay:$('#fStay').checked,air:$('#fAir').checked};
+}
+function fallbackPlan(){
+  var p=prefs(),lines=[];
+  if(p.air)lines.push(t('plan0'));
+  lines.push(t('plan1'));
+  var tl=p.tastes.join(' ');
+  lines.push(/산책|Nature|散歩|自然/.test(tl)?t('plan2b'):/전시|Museum|博物/.test(tl)?t('plan2c'):t('plan2'));
+  lines.push(t('plan3')+' ('+p.time+') — '+t('enter'));
+  lines.push(t('plan4'));
+  if(p.stay)lines.push(t('plan5'));
+  return lines.map(function(s,i){return (i+1)+'. '+s}).join('\n');
+}
+var SYSTEM='You are "Dobong AI Concierge" inside the DOBONG PASS pilot web app, run for visitors to Seoul Arena (a K-pop/concert arena opening in Chang-dong, Dobong-gu, Seoul). Goal: help concert-goers spend time and money inside Dobong-gu: local restaurants, cafes, sights (Dobongsan mountain, Peace Culture Base 평화문화진지, Dooly Museum 둘리뮤지엄, Changdong area), and local lodging. Rules: answer ONLY in {LANG}. Be concise and mobile-friendly: short lines, numbered timeline with times for plans, max about 180 words. Avoid crowds right before and after the show; suggest the subway (Line 1 and Line 4 at Chang-dong Station) and staggered exits. You have NO real-time data and NO verified list of partner shops: do not invent shop names, prices, opening hours or show details; describe types of places instead and tell the user to check the 맛집/Food tab for partner shops. If asked about things outside Dobong, briefly help, then steer back to Dobong. Plain text only, no markdown symbols like ** or #.';
+function ask(text,isPlan){
+  if(busy)return;busy=true;
+  if(text)addMsg('me',text);
+  var bubble=addMsg('ai','');bubble.appendChild(el('span',{class:'dots',text:t('thinking')}));
+  var p=prefs();
+  var ctx='User preferences: show starts '+p.time+'; budget per person: '+p.budget+'; interests: '+(p.tastes.join(', ')||'any')+'; staying overnight in Dobong: '+(p.stay?'yes':'no')+'; arriving from Incheon/Gimpo airport the same day: '+(p.air?'yes':'no')+'.';
+  var userMsg=isPlan?ctx+'\nMake my full-day plan around the show.':ctx+'\nQuestion: '+text;
+  history.push({role:'user',content:userMsg});
+  getSample().then(function(sample){
+    if(!sample){bubble.textContent=fallbackPlan()+'\n\n'+t('aiOff');history.pop();busy=false;return}
+    var msgs=[{role:'user',content:SYSTEM.replace('{LANG}',LANG_NAME[lang])+'\n\nAcknowledge briefly.'},{role:'assistant',content:'OK.'}].concat(history.slice(-8));
+    return sample(msgs,{cache:false,modelTier:'quick',onText:function(o){if(o.text&&o.text!=='Thinking...')bubble.textContent=o.text}}).then(function(r){
+      bubble.textContent=r.text;history.push({role:'assistant',content:r.text});busy=false;
+    },function(err){
+      history.pop();busy=false;
+      bubble.textContent=(err&&err.code==='not_granted')?fallbackPlan()+'\n\n'+t('aiOff'):t('aiErr');
+    });
+  });
+}
+$('#makePlan').addEventListener('click',function(){ask(t('make'),true)});
+$('#askForm').addEventListener('submit',function(e){e.preventDefault();var v=$('#askIn').value.trim();if(!v)return;$('#askIn').value='';ask(v,false)});
+
+/* ---------- 이동 ---------- */
+var SCR=['home','ai','food','tour','resident'];
+function route(){
+  var h=location.hash.slice(1);if(SCR.indexOf(h)<0)h='home';
+  SCR.forEach(function(s){$('#s-'+s).classList.toggle('on',s===h)});
+  document.querySelectorAll('nav.tab a').forEach(function(a){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  window.scrollTo(0,0);
+  if(h==='ai'&&!$('#chat').children.length)addMsg('ai',t('aiHello'));
+}
+document.querySelector('[data-ask=stay]').addEventListener('click',function(){setTimeout(function(){ask(t('stayAsk'),false)},50)});
+addEventListener('hashchange',route);
+$('#q').addEventListener('input',drawFood);
+$('#scanBtn').addEventListener('click',function(){openShop(SHOPS[0])});
+$('#resetStamps').addEventListener('click',function(){stamps={};saveStamps();drawTour()});
+$('#lang').addEventListener('change',function(){lang=this.value;try{localStorage.setItem('dp_lang',lang)}catch(e){}drawAll()});
+function drawAll(){applyText();drawCourse();drawTastes();drawFood();drawTour();drawBars();var c=$('#chat');if(c.children.length===1&&!history.length){c.textContent='';addMsg('ai',t('aiHello'))}}
+drawAll();route();
+})();
+</script>
+</body>
+</html>
